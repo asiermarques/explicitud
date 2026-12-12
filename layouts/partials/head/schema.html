@@ -1,0 +1,76 @@
+{{- /*
+Datos estructurados (JSON-LD) para buscadores.
+@context {page}   page         La página.
+@context {string} title        Título ya calculado.
+@context {string} description  Descripción ya calculada.
+@context {string} image        URL absoluta de la imagen social.
+@context {string} author       Nombre del autor.
+@context {bool}   isArticle    Si la página es un texto.
+*/ -}}
+{{- $p := .page }}
+{{- $home := site.Home.Permalink }}
+
+{{- $sameAs := slice }}
+{{- range $k, $v := site.Params.social }}{{ with $v }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#autor" $home) "name" .author }}
+{{- with site.Params.authorURL }}{{ $person = merge $person (dict "url" .) }}{{ end }}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#sitio" $home)
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" site.Language.Lang
+  "author" (dict "@id" (printf "%s#autor" $home))
+}}
+
+{{- $graph := slice $website $person }}
+
+{{- if .isArticle }}
+  {{- $textos := site.GetPage "/textos" }}
+  {{- $work := dict
+    "@type" "CreativeWork"
+    "@id" (printf "%s#texto" $p.Permalink)
+    "url" $p.Permalink
+    "mainEntityOfPage" $p.Permalink
+    "name" $p.Title
+    "headline" $p.Title
+    "description" .description
+    "genre" "Microrrelato"
+    "inLanguage" site.Language.Lang
+    "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "wordCount" $p.WordCount
+    "image" .image
+    "author" (dict "@id" (printf "%s#autor" $home))
+    "isPartOf" (dict "@id" (printf "%s#sitio" $home))
+    "license" "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  }}
+  {{- $crumbs := dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home)
+      (dict "@type" "ListItem" "position" 2 "name" $textos.Title "item" $textos.Permalink)
+      (dict "@type" "ListItem" "position" 3 "name" $p.Title)
+    )
+  }}
+  {{- $graph = $graph | append $work $crumbs }}
+{{- else if and $p.IsSection (eq $p.Section "textos") }}
+  {{- $items := slice }}
+  {{- range $i, $t := (where site.RegularPages "Section" "textos").ByDate.Reverse }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $t.Permalink "name" $t.Title) }}
+  {{- end }}
+  {{- $graph = $graph | append (dict
+    "@type" "CollectionPage"
+    "@id" $p.Permalink
+    "url" $p.Permalink
+    "name" .title
+    "description" .description
+    "inLanguage" site.Language.Lang
+    "isPartOf" (dict "@id" (printf "%s#sitio" $home))
+    "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)
+  ) }}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

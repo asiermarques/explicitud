@@ -7,9 +7,10 @@ Sitio web estático generado con **Hugo** que publica textos y microrelatos en e
 - `content/textos/` — los textos y microrelatos, un archivo por texto.
 - `content/acerca-de.md` — página "Acerca de".
 - `archetypes/default.md` — plantilla base para contenido nuevo.
-- `hugo.toml` — configuración del sitio (idioma `es`, tema `hugo-theme-texty`).
-- `themes/` — tema (submódulo git).
-- `layouts/`, `assets/`, `static/` — personalizaciones del sitio.
+- `hugo.toml` — configuración del sitio (idioma `es`). No usa tema: el diseño es propio.
+- `layouts/` — plantillas del sitio (`_default/baseof.html` es la base; los parciales en `layouts/partials/`).
+- `assets/css/explicitud.css` — hoja de estilos del sitio.
+- `static/` — favicon e imagen para redes sociales.
 
 ## Formato de un texto
 

@@ -1,8 +1,13 @@
 baseURL = 'https://explicitud.com/'
-languageCode = 'es'
+locale = 'es'
 defaultContentLanguage = 'es'
 title = 'Explicitud'
-theme = 'hugo-theme-texty'
+
+# Sin etiquetas ni categorías: no se generan /tags/ ni /categories/.
+disableKinds = ['taxonomy', 'term']
+
+# robots.txt propio en layouts/robots.txt
+enableRobotsTXT = true
 
 [pagination]
   pagerSize = 3  # textos por página en la portada
@@ -19,8 +24,9 @@ pageRef = '/acerca-de/'
 weight = 20
 
 [params]
-  description = "Explicitud, textos y microrelatos."
+  description = "Explicitud: textos y microrrelatos en español de Asier Marqués."
   author = "Asier Marqués"
+  authorURL = "https://asiermarques.com"
   ogImage = "/og-image.png"
   [params.social]
     instagram = "https://www.instagram.com/asiermarques/"

@@ -3,6 +3,7 @@
 {{- $total := len $pages }}
 {{- $paginator := .Paginate $pages }}
 {{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+<h1 class="visually-hidden">{{ site.Title }}: textos y microrrelatos{{ if gt $paginator.PageNumber 1 }} (página {{ $paginator.PageNumber }}){{ end }}</h1>
 
 {{- range $i, $p := $paginator.Pages }}
 {{- if $i }}
