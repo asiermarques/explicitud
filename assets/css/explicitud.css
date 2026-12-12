@@ -163,7 +163,6 @@ a:focus-visible {
   margin-left: .12ch;
   background: var(--ribbon);
   transform: translateY(.15em);
-  animation: blink 1.1s steps(1) infinite;
 }
 
 .nav ul {
@@ -584,21 +583,15 @@ a:focus-visible {
 .colophon__feed a { color: var(--ink-mute); }
 
 /* ---------- movimiento ---------- */
-/* Solo el logo: en portada se teclea letra a letra. El contenido aparece sin animación. */
+/* Solo el cursor del logo: parpadea unas veces y se queda fijo. En el detalle de un texto no parpadea. */
 
 @keyframes blink { 50% { opacity: 0; } }
 
-@keyframes type { from { width: 0; } }
-
 @media (prefers-reduced-motion: no-preference) {
-  .is-home .brand__word {
-    width: 10ch;
-    animation: type .9s steps(10, end) .15s both;
-  }
+  body:not(.is-texto) .brand__caret { animation: blink 1.1s steps(1) 4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand__caret { animation: none; }
   html { scroll-behavior: auto; }
 }
 

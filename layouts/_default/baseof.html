@@ -3,7 +3,7 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="{{ if .IsHome }}is-home{{ else if eq .Type "info" }}is-info{{ else }}is-page{{ end }}">
+<body class="{{ if .IsHome }}is-home{{ else if eq .Type "info" }}is-info{{ else }}is-page{{ end }}{{ if and .IsPage (eq .Section "textos") }} is-texto{{ end }}">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="masthead">
     {{ partial "header.html" . }}
