@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ else if eq .Type "info" }}is-info{{ else }}is-page{{ end }}">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    {{ partial "header.html" . }}
+  </header>
+  <main id="contenido" class="sheet">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="colophon">
+    {{ partial "footer.html" . }}
+  </footer>
+</body>
+</html>

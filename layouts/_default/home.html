@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $pages := (where site.RegularPages "Section" "textos").ByDate.Reverse }}
+{{- $total := len $pages }}
+{{- $paginator := .Paginate $pages }}
+{{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+
+{{- range $i, $p := $paginator.Pages }}
+{{- if $i }}
+<p class="sep" aria-hidden="true">* * *</p>
+{{- end }}
+<article class="piece piece--feed">
+  {{- partial "ficha.html" (dict "page" $p "num" (sub $total (add $offset $i)) "back" false) }}
+  <h2 class="piece__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+  <div class="prose">
+    {{ $p.Content }}
+  </div>
+</article>
+{{- end }}
+
+{{ partial "paginacion.html" $paginator }}
+{{ end }}

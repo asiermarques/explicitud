@@ -3,8 +3,15 @@ languageCode = 'es'
 defaultContentLanguage = 'es'
 title = 'Explicitud'
 theme = 'hugo-theme-texty'
-paginate = 5  # Number of posts per page
-paginatePath = "pagina"
+
+[pagination]
+  pagerSize = 3  # textos por página en la portada
+  path = 'pagina'
+
+[[menus.main]]
+name = 'Índice'
+pageRef = '/textos/'
+weight = 10
 
 [[menus.main]]
 name = 'Acerca de'
@@ -13,9 +20,11 @@ weight = 20
 
 [params]
   description = "Explicitud, textos y microrelatos."
+  author = "Asier Marqués"
+  ogImage = "/og-image.png"
   [params.social]
     instagram = "https://www.instagram.com/asiermarques/"
-    medium = "https://medium.com/@asiermarques"
+    medium = ""
     twitter = ""
   [params.footer]
     copyright = "© %d Textos creados por <a rel=\"cc:attributionURL dct:creator\" property=\"cc:attributionName\" href=\"https://asiermarques.com\">Asier Marqués</a> <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es\" target=\"_blank\" rel=\"license noopener noreferrer\" style=\"display:block;margin-top:8px\">CC BY-NC-ND 4.0 <img style=\"height:22px!important;margin-left:3px;vertical-align:text-bottom;\" src=\"https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1\" alt=\"\"><img style=\"height:22px!important;margin-left:3px;vertical-align:text-bottom;\" src=\"https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1\" alt=\"\"><img style=\"height:22px!important;margin-left:3px;vertical-align:text-bottom;\" src=\"https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1\" alt=\"\"><img style=\"height:22px!important;margin-left:3px;vertical-align:text-bottom;\" src=\"https://mirrors.creativecommons.org/presskit/icons/nd.svg?ref=chooser-v1\" alt=\"\"></a>"

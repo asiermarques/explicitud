@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #181614;
+    font-family: "Special Elite", monospace;
+  }
+
+  /* la máquina: carro y rodillo */
+  .platen {
+    position: absolute; left: 0; right: 0; top: 0; height: 118px;
+    background:
+      linear-gradient(180deg, #0c0b0a 0%, #2a2724 38%, #3a3632 48%, #1d1b19 70%, #0b0a09 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    z-index: 3;
+  }
+  .platen::after { /* estrías de goma del rodillo */
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px);
+  }
+  .knob {
+    position: absolute; top: 14px; width: 70px; height: 90px; border-radius: 14px;
+    background: linear-gradient(180deg, #050505, #2b2825 45%, #0a0909);
+    z-index: 4;
+  }
+  .knob.l { left: -24px; } .knob.r { right: -24px; }
+
+  /* barra sujetapapel con rodillos */
+  .bail {
+    position: absolute; left: 120px; right: 120px; top: 150px; height: 7px; border-radius: 4px;
+    background: linear-gradient(180deg, #e9e6e0, #8d8984 55%, #5d5a56);
+    box-shadow: 0 3px 5px rgba(0,0,0,.25);
+    z-index: 5;
+  }
+  .bail i {
+    position: absolute; top: -6px; width: 34px; height: 19px; border-radius: 8px;
+    background: linear-gradient(180deg, #2c2a28, #0e0d0c);
+    box-shadow: 0 3px 4px rgba(0,0,0,.35);
+  }
+  .bail i:nth-child(1) { left: 210px; } .bail i:nth-child(2) { right: 210px; }
+
+  /* la hoja */
+  .sheet {
+    position: absolute; left: 150px; right: 150px; top: 60px; bottom: -20px;
+    background: #f4eee3;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 60px rgba(0,0,0,.55);
+    z-index: 2;
+    overflow: hidden;
+  }
+  .sheet::before { /* grano y luz */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 45% 35%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(ellipse at 50% 120%, rgba(120,95,60,.18), transparent 60%);
+  }
+  .sheet::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .typed {
+    position: absolute; left: 0; right: 0; text-align: center; top: 222px; padding-left: 40px;
+    font-size: 118px; line-height: 1; letter-spacing: -.02em;
+    color: #1c1916;
+    filter: url(#ink);
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .typed span { display: inline-block; position: relative; }
+  .caret {
+    display: inline-block; width: 40px; height: 96px; margin-left: 8px;
+    background: #b0291f; vertical-align: -8px; opacity: .92;
+    filter: url(#ink);
+  }
+
+  .meta {
+    position: absolute; left: 0; right: 0; text-align: center; top: 412px;
+    font-family: "Special Elite", monospace;
+    font-size: 30px; color: #3a342e; filter: url(#ink); z-index: 1;
+  }
+  .meta b { font-weight: 400; color: #b0291f; }
+  .url {
+    position: absolute; left: 0; right: 0; text-align: center; top: 460px;
+    font-size: 24px; color: #6b6258; filter: url(#ink); z-index: 1;
+    letter-spacing: .04em;
+  }
+  .margin-mark { /* tabulador rojo del margen */
+    position: absolute; left: 50%; margin-left: -35px; top: 384px; width: 70px; height: 2px; background: #b0291f; opacity: .85; z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45" result="bleed"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".05 .3" numOctaves="3" seed="11" result="t2"/>
+      <feColorMatrix in="t2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.0 1.42" result="mask"/>
+      <feComposite in="bleed" in2="mask" operator="in"/>
+    </filter>
+  </svg>
+
+  <div class="platen"></div>
+  <div class="knob l"></div><div class="knob r"></div>
+  <div class="bail"><i></i><i></i></div>
+
+  <div class="sheet">
+    <div class="typed" id="w"></div>
+    <div class="margin-mark"></div>
+    <div class="meta">textos cortos por Asier Marqués</div>
+    <div class="url">explicitud.com</div>
+  </div>
+
+<script>
+  // cada tecla golpea un poco distinta: altura, giro y presión
+  const word = "explicitud";
+  const jit = [
+    [0, -.6, .96], [2, .4, 1], [-1, -.3, .9], [1, .8, .98], [-2, -.5, .93],
+    [1, .3, 1], [3, -.9, .88], [-1, .5, .97], [0, -.2, .94], [2, .7, .99]
+  ];
+  const w = document.getElementById("w");
+  [...word].forEach((ch, i) => {
+    const s = document.createElement("span");
+    const [dy, rot, op] = jit[i];
+    s.textContent = ch;
+    s.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
+    s.style.opacity = op;
+    w.appendChild(s);
+  });
+  const c = document.createElement("span");
+  c.className = "caret";
+  w.appendChild(c);
+</script>
+</body>
+</html>

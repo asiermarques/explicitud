@@ -1,0 +1,19 @@
+<a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, inicio">
+  <span class="brand__word">{{ lower site.Title }}</span><span class="brand__caret" aria-hidden="true"></span>
+</a>
+<nav class="nav" aria-label="Principal">
+  <ul>
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ lower .Name }}</a></li>
+    {{- end }}
+    {{- with site.Params.social.instagram }}
+    <li><a href="{{ . }}" rel="me noopener">instagram</a></li>
+    {{- end }}
+    {{- with site.Params.social.medium }}
+    <li><a href="{{ . }}" rel="me noopener">medium</a></li>
+    {{- end }}
+    {{- with site.Params.social.twitter }}
+    <li><a href="{{ . }}" rel="me noopener">x</a></li>
+    {{- end }}
+  </ul>
+</nav>

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $pages := (where site.RegularPages "Section" "textos").ByDate.Reverse }}
+{{- $total := len $pages }}
+<section class="piece piece--index" aria-labelledby="indice">
+  <h1 id="indice" class="piece__title">{{ .Title }}</h1>
+
+  <div class="years">
+    {{- $n := $total }}
+    {{- range $pages.GroupByDate "2006" }}
+    <section class="year" aria-label="{{ .Key }}">
+      <h2 class="year__label">{{ .Key }}</h2>
+      <ol class="index__list">
+        {{- range .Pages }}
+        <li class="entry">
+          <a href="{{ .RelPermalink }}">
+            <span class="entry__num">{{ printf "%03d" $n }}</span>
+            <span class="entry__body">
+              <span class="entry__line">
+                <span class="entry__title">{{ .Title }}</span>
+                <time class="entry__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01" }}</time>
+              </span>
+              {{- with .Params.description }}<span class="entry__dek">{{ . }}</span>{{ end }}
+            </span>
+          </a>
+        </li>
+        {{- $n = sub $n 1 }}
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

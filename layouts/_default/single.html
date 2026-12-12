@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $isText := eq .Section "textos" }}
+<article class="piece{{ if not $isText }} piece--info{{ end }}">
+  {{- if $isText }}
+  {{- $pages := (where site.RegularPages "Section" "textos").ByDate.Reverse }}
+  {{- partial "ficha.html" (dict "page" . "num" (len (where $pages "Date" "le" .Date)) "back" true) }}
+  {{- end }}
+
+  <h1 class="piece__title">{{ .Title }}</h1>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if $isText }}
+  {{- $pages := (where site.RegularPages "Section" "textos").ByDate.Reverse }}
+  {{- $older := first 1 (where $pages "Date" "lt" .Date) }}
+  {{- $newer := last 1 (where $pages "Date" "gt" .Date) }}
+  {{- if or $older $newer }}
+  <nav class="turn" aria-label="Más textos">
+    {{- range $newer }}
+    <a class="turn__link turn__link--next" href="{{ .RelPermalink }}"><span class="turn__label">← siguiente</span><span class="turn__title">{{ .Title }}</span></a>
+    {{- end }}
+    {{- range $older }}
+    <a class="turn__link turn__link--prev" href="{{ .RelPermalink }}"><span class="turn__label">anterior →</span><span class="turn__title">{{ .Title }}</span></a>
+    {{- end }}
+  </nav>
+  {{- end }}
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,17 @@
+{{- /*
+Ficha de un texto, en el margen izquierdo: sello con el número, fecha, extensión.
+@context {page} page   El texto.
+@context {int}  num    Su número en el archivo.
+@context {bool} back   Si se enlaza de vuelta al índice.
+*/ -}}
+{{- $p := .page }}
+<aside class="margin" aria-label="Ficha del texto">
+  {{- if .back }}{{ with site.GetPage "/textos" }}
+  <a class="back" href="{{ .RelPermalink }}"><span aria-hidden="true">← </span>índice</a>
+  {{- end }}{{ end }}
+  <p class="tag"><span class="tag__label">Nº</span> <span class="tag__num">{{ printf "%03d" .num }}</span></p>
+  <dl class="facts">
+    <div><dt>fecha</dt><dd><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></dd></div>
+    {{- if $p.Draft }}<div><dt>estado</dt><dd class="ribbon">borrador</dd></div>{{ end }}
+  </dl>
+</aside>

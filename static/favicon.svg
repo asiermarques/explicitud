@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg{fill:#f3ede2}.e{fill:#1f1c19}.c{fill:#b0291f}
+    @media (prefers-color-scheme:dark){.bg{fill:#171513}.e{fill:#ece4d6}.c{fill:#e0604f}}
+  </style>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <text class="e" x="9" y="45" font-family="Courier Prime, Courier New, monospace" font-weight="700" font-size="44">e</text>
+  <rect class="c" x="40" y="16" width="9" height="34"/>
+</svg>
